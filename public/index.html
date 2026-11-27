@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Satinga Conecta: módulo PQRS de Bocas de Satinga (Olaya Herrera, Nariño)."
+    />
+    <title>PQRS · Satinga Conecta</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <a class="skip" href="#principal">Saltar al contenido</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol
+        id="i-logo"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="6" cy="12" r="2.5" />
+        <circle cx="18" cy="6" r="2.5" />
+        <circle cx="18" cy="18" r="2.5" />
+        <path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8" />
+      </symbol>
+      <symbol
+        id="i-home"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+      </symbol>
+      <symbol
+        id="i-msg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </symbol>
+      <symbol
+        id="i-doc"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6M8 13h8M8 17h8" />
+      </symbol>
+      <symbol
+        id="i-heart"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"
+        />
+      </symbol>
+      <symbol
+        id="i-brief"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="2" y="7" width="20" height="14" rx="2" />
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20" />
+      </symbol>
+      <symbol
+        id="i-alert"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"
+        />
+      </symbol>
+      <symbol
+        id="i-map"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol
+        id="i-chart"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 3v18h18M7 15v3M12 9v9M17 12v6" />
+      </symbol>
+      <symbol
+        id="i-poll"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M8 17v-5M12 17V8M16 17v-3" />
+      </symbol>
+      <symbol
+        id="i-out"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+      </symbol>
+      <symbol
+        id="i-bell"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" />
+      </symbol>
+    </svg>
+
+    <!-- ===== Vista pública: iniciar sesión, registrarse y consultar un radicado ===== -->
+    <div id="vistaPublica">
+      <header class="pub-head">
+        <span class="brand"
+          ><span class="logo"
+            ><svg aria-hidden="true" focusable="false"><use href="#i-logo" /></svg></span
+          >Satinga Conecta</span
+        >
+        <nav class="pub-nav" aria-label="Principal" style="display: flex">
+          <span>Módulo PQRS</span>
+        </nav>
+      </header>
+      <main id="principalPublico" class="auth">
+        <section class="auth-side" aria-label="Presentación">
+          <h2>Tu voz llega a la Alcaldía</h2>
+          <p>
+            Radica peticiones, quejas, reclamos y sugerencias y haz seguimiento con tu número de
+            radicado.
+          </p>
+          <ul>
+            <li>Radicación en pocos pasos</li>
+            <li>Respuesta de los funcionarios en la plataforma</li>
+            <li>Consulta pública por número de radicado</li>
+          </ul>
+        </section>
+        <div class="auth-box">
+          <div class="form">
+            <div class="tabs" role="tablist" aria-label="Acceso">
+              <button class="btn" type="button" role="tab" id="tabLogin" aria-selected="true">
+                Iniciar sesión
+              </button>
+              <button
+                class="btn sec"
+                type="button"
+                role="tab"
+                id="tabRegistro"
+                aria-selected="false"
+              >
+                Registrarme
+              </button>
+            </div>
+            <div id="avisoAuth" role="alert" hidden></div>
+
+            <form id="formLogin" novalidate>
+              <h1 style="font-size: 26px; color: var(--navy); margin-bottom: 14px">
+                Iniciar sesión
+              </h1>
+              <div class="field">
+                <label for="loginUsuario">Usuario</label
+                ><input id="loginUsuario" name="usuario" autocomplete="username" required />
+              </div>
+              <div class="field">
+                <label for="loginClave">Contraseña</label
+                ><input
+                  id="loginClave"
+                  name="clave"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button class="btn block" type="submit">Entrar</button>
+              <div class="credenciales">
+                Demostración: <code>maicol</code> / <code>Satinga2026</code> (ciudadano) ·
+                <code>laura</code> / <code>Funcionario2026</code> (funcionario)
+              </div>
+            </form>
+
+            <form id="formRegistro" novalidate hidden>
+              <h1 style="font-size: 26px; color: var(--navy); margin-bottom: 14px">
+                Registro de ciudadano
+              </h1>
+              <div class="field">
+                <label for="regNombre">Nombre completo *</label
+                ><input id="regNombre" name="nombre" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label for="regUsuario">Usuario *</label
+                ><input
+                  id="regUsuario"
+                  name="usuario"
+                  maxlength="30"
+                  autocomplete="username"
+                  required
+                /><small>Minúsculas, números, punto o guion bajo (3 a 30).</small>
+              </div>
+              <div class="field">
+                <label for="regClave">Contraseña *</label
+                ><input
+                  id="regClave"
+                  name="clave"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                /><small>Mínimo 8 caracteres.</small>
+              </div>
+              <button class="btn block" type="submit">Crear cuenta</button>
+            </form>
+
+            <hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--line)" />
+            <form id="formConsulta" novalidate>
+              <h2 style="font-size: 17px; color: var(--navy); margin-bottom: 10px">
+                Consultar un radicado
+              </h2>
+              <div class="field">
+                <label for="consultaRadicado">Número de radicado</label
+                ><input id="consultaRadicado" placeholder="PQ-2026-0001" maxlength="30" />
+              </div>
+              <button class="btn sec block" type="submit">Consultar</button>
+              <div id="resultadoConsulta" role="status" style="margin-top: 12px"></div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===== Vista privada: panel del usuario con sesión iniciada ===== -->
+    <div class="app" id="vistaPrivada" hidden>
+      <nav class="side" aria-label="Menú principal">
+        <span class="brand"
+          ><span class="logo"
+            ><svg aria-hidden="true" focusable="false"><use href="#i-logo" /></svg></span
+          >Satinga Conecta</span
+        >
+        <button class="side-toggle" type="button" aria-expanded="false" aria-controls="sideLinks">
+          ☰ Menú
+        </button>
+        <div class="side-links" id="sideLinks">
+          <span class="sep">Servicios</span>
+          <a href="#panel" class="cur" id="navPanel"
+            ><svg aria-hidden="true" focusable="false"><use href="#i-home" /></svg>Mi panel</a
+          >
+          <a href="#nueva" id="navNueva"
+            ><svg aria-hidden="true" focusable="false"><use href="#i-doc" /></svg>Radicar PQRS</a
+          >
+          <span class="sep">Cuenta</span>
+          <button class="side-out" type="button" id="btnSalir">
+            <svg aria-hidden="true" focusable="false"><use href="#i-out" /></svg>Cerrar sesión
+          </button>
+        </div>
+      </nav>
+      <div class="main">
+        <div class="top">
+          <div class="crumb"><b id="migaTitulo">Mi panel</b></div>
+          <div class="user">
+            <div class="avatar" id="avatar" aria-hidden="true">M</div>
+            <b id="nombreUsuario"></b>
+          </div>
+        </div>
+        <main class="content" id="principal">
+          <div id="aviso" role="status" hidden></div>
+
+          <!-- Panel: resumen, filtros y listado -->
+          <section id="seccionPanel">
+            <div class="ph">
+              <div>
+                <h1 id="tituloPanel">Mis PQRS</h1>
+                <p id="subPanel"></p>
+              </div>
+              <a class="btn" href="#nueva" id="btnIrNueva">Radicar PQRS</a>
+            </div>
+            <div class="grid5" id="tarjetas"></div>
+            <form class="card filtros" id="formFiltros" style="margin-top: 18px">
+              <div class="field">
+                <label for="filtroEstado">Estado</label>
+                <select id="filtroEstado" name="estado">
+                  <option value="">Todos</option>
+                  <option value="radicada">Radicada</option>
+                  <option value="en_tramite">En trámite</option>
+                  <option value="respondida">Respondida</option>
+                  <option value="cerrada">Cerrada</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filtroTipo">Tipo</label>
+                <select id="filtroTipo" name="tipo">
+                  <option value="">Todos</option>
+                  <option value="peticion">Petición</option>
+                  <option value="queja">Queja</option>
+                  <option value="reclamo">Reclamo</option>
+                  <option value="sugerencia">Sugerencia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filtroTexto">Buscar</label
+                ><input id="filtroTexto" name="q" placeholder="Asunto o radicado" maxlength="60" />
+              </div>
+              <button class="btn" type="submit">Filtrar</button>
+            </form>
+            <section class="card" style="margin-top: 18px" aria-label="Listado de PQRS">
+              <div class="tw" id="contenedorTabla"></div>
+              <div class="paginacion">
+                <button class="btn sec sm" type="button" id="btnAnterior">← Anterior</button
+                ><span id="textoPagina"></span
+                ><button class="btn sec sm" type="button" id="btnSiguiente">Siguiente →</button>
+              </div>
+            </section>
+          </section>
+
+          <!-- Radicar una PQRS -->
+          <section id="seccionNueva" hidden>
+            <div class="ph">
+              <div>
+                <h1>Radicar PQRS</h1>
+                <p>Cuéntanos tu petición, queja, reclamo o sugerencia.</p>
+              </div>
+              <a class="btn sec" href="#panel">Ver mis solicitudes</a>
+            </div>
+            <form class="card" id="formNueva" novalidate style="max-width: 720px">
+              <div class="field">
+                <label for="nuevaTipo">Tipo de solicitud *</label>
+                <select id="nuevaTipo" name="tipo" required>
+                  <option value="">Selecciona…</option>
+                  <option value="peticion">Petición</option>
+                  <option value="queja">Queja</option>
+                  <option value="reclamo">Reclamo</option>
+                  <option value="sugerencia">Sugerencia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nuevaAsunto">Asunto *</label
+                ><input
+                  id="nuevaAsunto"
+                  name="asunto"
+                  maxlength="120"
+                  placeholder="Resume tu solicitud en una frase"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="nuevaBarrio">Barrio, vereda o sector</label
+                ><input id="nuevaBarrio" name="barrio" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="nuevaDescripcion">Descripción *</label
+                ><textarea
+                  id="nuevaDescripcion"
+                  name="descripcion"
+                  rows="6"
+                  maxlength="1500"
+                  placeholder="Describe lo que ocurre, dónde y desde cuándo."
+                  required
+                ></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn" type="submit">Radicar solicitud</button
+                ><a class="btn sec" href="#panel">Cancelar</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Detalle de una PQRS -->
+          <section id="seccionDetalle" hidden>
+            <div class="ph">
+              <div>
+                <h1 id="detAsunto"></h1>
+                <p id="detSub"></p>
+              </div>
+              <a class="btn sec" href="#panel">← Volver al listado</a>
+            </div>
+            <div class="grid2">
+              <div>
+                <section class="card">
+                  <h2 style="font-size: 17px; margin-bottom: 12px; color: var(--navy)">
+                    Detalle de la solicitud
+                  </h2>
+                  <dl class="summary" id="detDatos"></dl>
+                </section>
+                <section class="card" style="margin-top: 18px">
+                  <h2 style="font-size: 17px; margin-bottom: 12px; color: var(--navy)">
+                    Respuesta de la Alcaldía
+                  </h2>
+                  <div id="detRespuesta"></div>
+                </section>
+              </div>
+              <section class="card" id="cajaGestion" hidden>
+                <h2 style="font-size: 17px; margin-bottom: 12px; color: var(--navy)">Gestionar</h2>
+                <form id="formResponder" novalidate>
+                  <div class="field">
+                    <label for="respEstado">Nuevo estado</label>
+                    <select id="respEstado" name="estado">
+                      <option value="en_tramite">En trámite</option>
+                      <option value="respondida">Respondida</option>
+                      <option value="cerrada">Cerrada</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="respTexto">Respuesta</label
+                    ><textarea
+                      id="respTexto"
+                      name="respuesta"
+                      rows="6"
+                      maxlength="1500"
+                      required
+                    ></textarea>
+                  </div>
+                  <button class="btn" type="submit">Guardar respuesta</button>
+                </form>
+              </section>
+            </div>
+          </section>
+        </main>
+        <footer class="foot">
+          <span>Satinga Conecta · Bocas de Satinga · Olaya Herrera, Nariño</span
+          ><span>Módulo PQRS · Express + Sequelize</span>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
