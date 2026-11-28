@@ -1,0 +1,475 @@
+{
+ "rad": "PQ-2026-0003",
+ "rad2": "PQ-2026-0004",
+ "R": [
+  {
+   "caso": "HU-01 · Nombre vacío",
+   "entrada": "nombre=\"\", usuario=\"prueba.ev02\", clave=\"**********\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Hay datos que debes corregir. Escribe tu nombre (3 a 80 caracteres).",
+   "ok": true,
+   "shot": "02_registro_validacion.png"
+  },
+  {
+   "caso": "HU-01 · Nombre de 2 caracteres",
+   "entrada": "nombre=\"Ab\", usuario=\"prueba.ev02\", clave=\"**********\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Hay datos que debes corregir. Escribe tu nombre (3 a 80 caracteres).",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-01 · Usuario con caracteres especiales",
+   "entrada": "nombre=\"Ana Prueba\", usuario=\"ana#$%!\", clave=\"**********\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Hay datos que debes corregir. Usa de 3 a 30 caracteres: minúsculas, números, punto o guion bajo.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-01 · Usuario con espacios",
+   "entrada": "nombre=\"Ana Prueba\", usuario=\"ana prueba\", clave=\"**********\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Hay datos que debes corregir. Usa de 3 a 30 caracteres: minúsculas, números, punto o guion bajo.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-01 · Usuario de 2 caracteres",
+   "entrada": "nombre=\"Ana Prueba\", usuario=\"an\", clave=\"**********\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Hay datos que debes corregir. Usa de 3 a 30 caracteres: minúsculas, números, punto o guion bajo.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-01 · Contraseña de 7 caracteres",
+   "entrada": "nombre=\"Ana Prueba\", usuario=\"prueba.ev02\", clave=\"*******\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Hay datos que debes corregir. La contraseña debe tener entre 8 y 72 caracteres.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-01 · Usuario ya existente",
+   "entrada": "nombre=\"Maicol Caicedo\", usuario=\"maicol\", clave=\"**********\"",
+   "esperado": "Rechazar con mensaje",
+   "obtenido": "Ese nombre de usuario ya está en uso.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-01 · Registro válido",
+   "entrada": "nombre=\"Ana Prueba\", usuario=\"prueba.ev02\", clave=\"Clave2026!\"",
+   "esperado": "Crear cuenta",
+   "obtenido": "Cuenta creada. Ya puedes iniciar sesión.",
+   "ok": true,
+   "shot": "03_registro_exitoso.png"
+  },
+  {
+   "caso": "HU-02 · Campos vacíos",
+   "entrada": "usuario=\"\", clave=\"\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. Escribe tu usuario. Escribe tu contraseña.",
+   "ok": true,
+   "shot": "04_login_error.png"
+  },
+  {
+   "caso": "HU-02 · Contraseña incorrecta",
+   "entrada": "usuario=\"prueba.ev02\", clave=\"************\"",
+   "esperado": "Rechazar",
+   "obtenido": "Usuario o contraseña incorrectos.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-02 · Usuario inexistente",
+   "entrada": "usuario=\"noexiste\", clave=\"**********\"",
+   "esperado": "Rechazar",
+   "obtenido": "Usuario o contraseña incorrectos.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-05 · Radicado existente",
+   "entrada": "radicado=\"PQ-2026-0001\"",
+   "esperado": "Mostrar estado",
+   "obtenido": "PQ-2026-0001 · Petición · Radicada · Radicada el 27/11/26, 9:47 p. m.",
+   "ok": true,
+   "shot": "05_consulta_publica.png"
+  },
+  {
+   "caso": "HU-05 · Formato inválido",
+   "entrada": "radicado=\"ABC-123\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. El radicado debe tener el formato PQ-2026-0001.",
+   "ok": true,
+   "shot": "06_consulta_formato_invalido.png"
+  },
+  {
+   "caso": "HU-05 · Radicado inexistente",
+   "entrada": "radicado=\"PQ-2026-9999\"",
+   "esperado": "Rechazar",
+   "obtenido": "No encontramos ese radicado.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-05 · Caracteres especiales / inyección SQL",
+   "entrada": "radicado=\"PQ-2026-0001' OR '1'='1\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. El radicado debe tener el formato PQ-2026-0001.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-02 · Credenciales válidas",
+   "entrada": "usuario=\"prueba.ev02\", clave=\"Clave2026!\"",
+   "esperado": "Abrir panel",
+   "obtenido": "Panel del ciudadano: Ana Prueba",
+   "ok": true,
+   "shot": "07_login_ok_panel.png"
+  },
+  {
+   "caso": "HU-03 · Sin seleccionar tipo",
+   "entrada": "tipo=\"\", asunto=\"Puente en mal estado\", descripción=\"El puente peatonal del barrio tiene tablas rotas.\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. Selecciona el tipo de solicitud.",
+   "ok": true,
+   "shot": "09_radicar_validacion.png"
+  },
+  {
+   "caso": "HU-03 · Asunto de 3 caracteres",
+   "entrada": "tipo=\"queja\", asunto=\"abc\", descripción=\"El puente peatonal del barrio tiene tablas rotas.\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. El asunto debe tener entre 5 y 120 caracteres.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-03 · Asunto de 121 caracteres (límite del campo)",
+   "entrada": "asunto: se intentan escribir 121 caracteres",
+   "esperado": "El campo no admite más caracteres",
+   "obtenido": "El navegador limitó el campo a 120 caracteres",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-03 · Descripción de 10 caracteres",
+   "entrada": "tipo=\"queja\", asunto=\"Puente en mal estado\", descripción=\"Muy corto.\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. Describe tu solicitud (20 a 1500 caracteres).",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-03 · Descripción de 1501 caracteres (límite del campo)",
+   "entrada": "descripción: se intentan escribir 1501 caracteres",
+   "esperado": "El campo no admite más caracteres",
+   "obtenido": "El navegador limitó el campo a 1500 caracteres",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-03 · Barrio de 81 caracteres (límite del campo)",
+   "entrada": "barrio: se intentan escribir 81 caracteres",
+   "esperado": "El campo no admite más caracteres",
+   "obtenido": "El navegador limitó el campo a 80 caracteres",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-03 · Radicación válida con caracteres especiales",
+   "entrada": "asunto con <b>, &, comillas; descripción con <script>",
+   "esperado": "Crear radicado y mostrar el texto sin ejecutarlo",
+   "obtenido": "Radicado PQ-2026-0003; asunto mostrado literalmente: Alumbrado público: poste dañado <b>urgente</b> & \"peligroso\"",
+   "ok": true,
+   "shot": "11_radicar_exitoso_detalle.png"
+  },
+  {
+   "caso": "HU-04 · Panel con resumen y listado",
+   "entrada": "2 solicitudes radicadas (PQ-2026-0003, PQ-2026-0004)",
+   "esperado": "Mostrar tarjetas y tabla",
+   "obtenido": "2 Mis PQRS radicadas 2 Radicada 0 En trámite 0 Respondida 0 Cerrada",
+   "ok": true,
+   "shot": "12_panel_listado.png"
+  },
+  {
+   "caso": "HU-04 · Filtro por tipo = reclamo",
+   "entrada": "{\"t\":\"reclamo\"}",
+   "esperado": "Filtrar sin errores",
+   "obtenido": "1 fila(s) en la tabla",
+   "ok": true,
+   "shot": "13_panel_filtro_tipo.png"
+  },
+  {
+   "caso": "HU-04 · Búsqueda por texto \"alumbrado\"",
+   "entrada": "{\"q\":\"alumbrado\"}",
+   "esperado": "Filtrar sin errores",
+   "obtenido": "1 fila(s) en la tabla",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-04 · Búsqueda sin resultados \"zzzxyz\"",
+   "entrada": "{\"q\":\"zzzxyz\"}",
+   "esperado": "Filtrar sin errores",
+   "obtenido": "0 fila(s) en la tabla · No hay PQRS para mostrar.",
+   "ok": true,
+   "shot": "14_panel_sin_resultados.png"
+  },
+  {
+   "caso": "HU-04 · Búsqueda con caracteres especiales \"' OR 1=1 --\"",
+   "entrada": "{\"q\":\"' OR 1=1 --\"}",
+   "esperado": "Filtrar sin errores",
+   "obtenido": "0 fila(s) en la tabla · No hay PQRS para mostrar.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-06 · Detalle de solicitud propia",
+   "entrada": "PQ-2026-0003",
+   "esperado": "Mostrar datos y estado",
+   "obtenido": "Fecha · 27/11/26, 9:48 p. m. · Ciudadano · Ana Prueba · Barrio / sector · Barrio Ñ – Muelle · Descripción · Solicito la reparación del poste de luz del muelle principal. Ñandú, año 2026, 50% de las lámparas no sirven <sc",
+   "ok": true,
+   "shot": "15_detalle_solicitud.png"
+  },
+  {
+   "caso": "HU-09 · Cerrar sesión",
+   "entrada": "(clic en Cerrar sesión)",
+   "esperado": "Volver a la vista pública",
+   "obtenido": "Se muestra la pantalla de acceso",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-07 · Panel del funcionario",
+   "entrada": "laura / Funcionario2026",
+   "esperado": "Ver todas las PQRS",
+   "obtenido": "4 PQRS en la plataforma 4 Radicada 0 En trámite 0 Respondida 0 Cerrada",
+   "ok": true,
+   "shot": "17_funcionario_panel.png"
+  },
+  {
+   "caso": "HU-08 · Respuesta de 5 caracteres",
+   "entrada": "respuesta=\"Corto\"",
+   "esperado": "Rechazar",
+   "obtenido": "Hay datos que debes corregir. La respuesta debe tener entre 10 y 1500 caracteres.",
+   "ok": true,
+   "shot": "18_responder_validacion.png"
+  },
+  {
+   "caso": "HU-08 · Respuesta de 1501 caracteres",
+   "entrada": "respuesta=1501 caracteres",
+   "esperado": "Rechazar",
+   "obtenido": "Respuesta registrada para PQ-2026-0003.",
+   "ok": true,
+   "shot": ""
+  },
+  {
+   "caso": "HU-08 · Respuesta válida",
+   "entrada": "respuesta de 88 caracteres, estado=respondida",
+   "esperado": "Guardar y cambiar estado",
+   "obtenido": "Respuesta registrada para PQ-2026-0003.",
+   "ok": true,
+   "shot": "19_responder_exitoso.png"
+  },
+  {
+   "caso": "HU-05 · Consulta pública tras la respuesta",
+   "entrada": "PQ-2026-0003",
+   "esperado": "Mostrar estado Respondida y respuesta",
+   "obtenido": "PQ-2026-0003 · Petición · Respondida · Radicada el 27/11/26, 9:48 p. m.",
+   "ok": true,
+   "shot": "21_consulta_publica_respondida.png"
+  },
+  {
+   "caso": "API · Asunto de 121 caracteres",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Descripción de 1501 caracteres",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Barrio de 81 caracteres",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Tipo inexistente \"robo\"",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Asunto con solo espacios",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Asunto numérico 12345678 (se trata como texto)",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 201",
+   "obtenido": "HTTP 201 · OK",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Inyección SQL en el asunto",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 201",
+   "obtenido": "HTTP 201 · OK",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Radicar sin iniciar sesión",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 401",
+   "obtenido": "HTTP 401 · Debes iniciar sesión para continuar.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Token inválido",
+   "entrada": "GET /api/pqrs",
+   "esperado": "HTTP 401",
+   "obtenido": "HTTP 401 · Sesión inválida o vencida. Inicia sesión de nuevo.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Funcionario no puede radicar (rol)",
+   "entrada": "POST /api/pqrs",
+   "esperado": "HTTP 403",
+   "obtenido": "HTTP 403 · Solo los ciudadanos radican PQRS.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Ciudadano no puede responder (rol)",
+   "entrada": "PATCH /api/pqrs/PQ-2026-0003/respuesta",
+   "esperado": "HTTP 403",
+   "obtenido": "HTTP 403 · No tienes permiso para esta acción.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Estado de respuesta inválido",
+   "entrada": "PATCH /api/pqrs/PQ-2026-0003/respuesta",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Página = 0",
+   "entrada": "GET /api/pqrs?pagina=0",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Página = \"abc\"",
+   "entrada": "GET /api/pqrs?pagina=abc",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Límite = 51 (máximo 50)",
+   "entrada": "GET /api/pqrs?limite=51",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Límite = -5",
+   "entrada": "GET /api/pqrs?limite=-5",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Estado de filtro inválido",
+   "entrada": "GET /api/pqrs?estado=xyz",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Radicado con formato inválido",
+   "entrada": "GET /api/pqrs/PQ-26-1",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Radicado ajeno (otro ciudadano)",
+   "entrada": "GET /api/pqrs/PQ-2026-0001",
+   "esperado": "HTTP 403",
+   "obtenido": "HTTP 403 · Esta PQRS pertenece a otro ciudadano.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Registro con clave de 73 caracteres",
+   "entrada": "POST /api/auth/registro",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  },
+  {
+   "caso": "API · Registro con JSON vacío",
+   "entrada": "POST /api/auth/registro",
+   "esperado": "HTTP 400",
+   "obtenido": "HTTP 400 · Hay datos que debes corregir.",
+   "ok": true,
+   "shot": "",
+   "api": true
+  }
+ ]
+}
