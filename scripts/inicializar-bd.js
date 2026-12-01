@@ -10,7 +10,7 @@ const { sequelize } = require('../src/models');
 const { sembrarDatosDemo } = require('./datos-demo');
 
 /**
- * Crea la base de datos vacía con la codificación correcta (solo para MySQL/MariaDB).
+ * Recrea la base de datos vacía con la codificación correcta (solo para MySQL/MariaDB).
  * @returns {Promise<void>} Promesa resuelta al terminar.
  */
 async function crearBaseDeDatos() {
@@ -21,6 +21,8 @@ async function crearBaseDeDatos() {
     user: usuario,
     password: clave,
   });
+  // Se elimina la base del proyecto para empezar limpio y evitar choques con esquemas anteriores
+  await conexion.query(`DROP DATABASE IF EXISTS \`${nombre}\``);
   await conexion.query(
     `CREATE DATABASE IF NOT EXISTS \`${nombre}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
   );
@@ -39,8 +41,8 @@ async function main() {
   const sembrado = await sembrarDatosDemo();
   console.info(
     sembrado
-      ? 'Base de datos lista con datos de demostración.'
-      : 'La base de datos ya tenía datos.',
+      ? 'Base de datos lista con datos de demostración (tablas recreadas).'
+      : 'Base de datos lista.',
   );
   await sequelize.close();
 }
